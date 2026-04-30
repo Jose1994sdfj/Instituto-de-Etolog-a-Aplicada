@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2d5a3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bitácora Erizos">
+<meta name="description" content="Bitácora Científica de Crianza de Erizos - Instituto de Etología Aplicada">
+<title>Bitácora Científica — Crianza de Erizos</title>
+
+<!-- Favicon para navegador -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='15' fill='%232d5a3d'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white'%3E🦔%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%232d5a3d'/%3E%3Ctext x='256' y='350' font-size='300' text-anchor='middle' fill='white'%3E🦔%3C/text%3E%3C/svg%3E">
+
+<!-- Manifest PWA -->
+<script>
+  const manifest = {
+    name: "Bitácora Científica de Erizos",
+    short_name: "Bitácora Erizos",
+    description: "Registro longitudinal de crianza de erizos - Instituto de Etología Aplicada",
+    start_url: location.href,
+    display: "standalone",
+    background_color: "#f5f2eb",
+    theme_color: "#2d5a3d",
+    orientation: "any",
+    lang: "es",
+    icons: [
+      {
+        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%232d5a3d'/%3E%3Ctext x='256' y='350' font-size='300' text-anchor='middle' fill='white'%3E🦔%3C/text%3E%3C/svg%3E",
+        sizes: "512x512",
+        type: "image/svg+xml",
+        purpose: "any maskable"
+      },
+      {
+        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='38' fill='%232d5a3d'/%3E%3Ctext x='96' y='130' font-size='110' text-anchor='middle' fill='white'%3E🦔%3C/text%3E%3C/svg%3E",
+        sizes: "192x192",
+        type: "image/svg+xml",
+        purpose: "any maskable"
+      },
+      {
+        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23f5f2eb'/%3E%3Ctext x='256' y='350' font-size='300' text-anchor='middle' fill='%232d5a3d'%3E🦔%3C/text%3E%3C/svg%3E",
+        sizes: "512x512",
+        type: "image/svg+xml",
+        purpose: "maskable"
+      }
+    ]
+  };
+
+  const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+  const manifestURL = URL.createObjectURL(blob);
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = manifestURL;
+  document.head.appendChild(link);
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --bg2: #edeae0;
+    --surface: #faf8f3;
+    --border: #c8c3b0;
+    --border-dark: #a09a85;
+    --ink: #1a1814;
+    --ink2: #3d3a32;
+    --ink3: #6b6657;
+    --accent: #2d5a3d;
+    --accent2: #4a8c5e;
+    --accent-light: #e6f0e9;
+    --gold: #8a6a1f;
+    --gold-light: #f5ecd0;
+    --danger: #7a2020;
+    --danger-light: #f5e6e6;
+    --info: #1a3d5c;
+    --info-light: #e6eef5;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --serif: 'Playfair Display', serif;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: var(--safe-bottom);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding: 48px 0 24px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .header-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ink3);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .header-title {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .header-sub {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--ink3);
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink3);
+  }
+
+  .meta-item span {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .erizo-icon {
+    position: absolute;
+    right: 0;
+    top: 32px;
+    font-size: 64px;
+    opacity: 0.15;
+    user-select: none;
+  }
+
+  .install-banner {
+    background: var(--accent-light);
+    border: 1.5px solid var(--accent2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    display: none;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .install-banner.show { display: flex; }
+
+  .install-banner-text {
+    flex: 1;
+    font-size: 14px;
+    color: var(--accent);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1.5px solid var(--border-dark);
+    margin-bottom: 32px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    border-bottom: none;
+    margin-bottom: -1.5px;
+    color: var(--ink3);
+    background: transparent;
+    transition: all 0.15s;
+    border-radius: 4px 4px 0 0;
+    white-space: nowrap;
+  }
+
+  .tab:hover { color: var(--ink); background: var(--bg2); }
+  .tab.active {
+    color: var(--ink);
+    background: var(--surface);
+    border-color: var(--border-dark);
+    border-bottom-color: var(--surface);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .paciente-selector {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .paciente-selector select {
+    width: auto;
+    min-width: 200px;
+    background: var(--surface);
+    border: 1px solid var(--border-dark);
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .paciente0-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    background: var(--surface);
+    border: 1.5px solid var(--border-dark);
+    border-left: 5px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 24px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .badge-p0 {
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  .p0-info {
+    flex: 1;
+  }
+
+  .p0-nombre {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .p0-especie {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+
+  .p0-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .p0-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+
+  .p0-stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 6px;
+  }
+
+  .p0-stat-value {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .p0-stat-unit {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink3);
+    margin-left: 4px;
+  }
+
+  .section-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 6px;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  input[type="number"],
+  input[type="time"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border-dark);
+    border-radius: 4px;
+    padding: 9px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent2);
+    box-shadow: 0 0 0 3px rgba(74,140,94,0.12);
+  }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .form-row, .form-row-3 { grid-template-columns: 1fr; }
+    .header-title { font-size: 28px; }
+    .paciente0-header { flex-direction: column; align-items: center; text-align: center; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1.5px solid;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent2); border-color: var(--accent2); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--border-dark);
+  }
+  .btn-secondary:hover { background: var(--bg2); }
+
+  .btn-danger {
+    background: transparent;
+    color: var(--danger);
+    border-color: var(--danger);
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+  .btn-danger:hover { background: var(--danger-light); }
+
+  .btn-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .registro-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .registro-card:hover { border-color: var(--border-dark); }
+
+  .registro-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .registro-fecha {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink3);
+  }
+
+  .registro-tipo {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .tipo-obs { background: var(--info-light); color: var(--info); }
+  .tipo-alim { background: var(--accent-light); color: var(--accent); }
+  .tipo-salud { background: var(--danger-light); color: var(--danger); }
+  .tipo-peso { background: var(--gold-light); color: var(--gold); }
+  .tipo-comp { background: #f0eaf8; color: #4a1d8c; }
+
+  .registro-titulo {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .registro-body {
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.65;
+  }
+
+  .registro-datos {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .dato-mini {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink3);
+  }
+
+  .dato-mini b { color: var(--ink); font-weight: 500; }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--ink3);
+    font-family: var(--mono);
+    font-size: 13px;
+    border: 1px dashed var(--border-dark);
+    border-radius: 6px;
+  }
+
+  .empty-state-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 12px;
+    opacity: 0.4;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1.5px solid var(--border-dark);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 28px;
+  }
+
+  .chart-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+
+  #pesoChart {
+    width: 100%;
+    height: 180px;
+    position: relative;
+  }
+
+  .chart-svg { width: 100%; height: 180px; overflow: visible; }
+
+  .alerta {
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    border-left: 3px solid;
+  }
+  .alerta-success { background: var(--accent-light); border-color: var(--accent2); color: var(--accent); }
+  .alerta-danger { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+  .alerta-info { background: var(--info-light); border-color: var(--info); color: var(--info); }
+  .alerta-sending { background: #f0eaf8; border-color: #7c3aed; color: #4a1d8c; }
+
+  .page-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+    padding-top: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hidden { display: none !important; }
+
+  select option { background: #fff; }
+
+  @media print {
+    body { background: white; }
+    .tabs { display: none; }
+    .tab-content { display: block !important; }
+    .btn, .btn-group { display: none; }
+  }
+
+  .p0-foto {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    flex-shrink: 0;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .p0-foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .p0-foto-hint {
+    position: absolute;
+    inset: 0;
+    background: rgba(45,90,61,0.7);
+    color: #fff;
+    font-size: 10px;
+    font-family: var(--mono);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    border-radius: 50%;
+    transition: opacity 0.2s;
+    text-align: center;
+    padding: 4px;
+  }
+  .p0-foto:hover .p0-foto-hint { opacity: 1; }
+
+  .timeline-line {
+    position: absolute;
+    left: 20px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .registros-list { position: relative; }
+
+  .registro-card {
+    margin-left: 44px;
+    position: relative;
+  }
+
+  .registro-card::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 22px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-dark);
+    border: 2px solid var(--bg);
+  }
+
+  .registro-card.tipo-salud-card::before { background: var(--danger); }
+  .registro-card.tipo-alim-card::before { background: var(--accent2); }
+  .registro-card.tipo-peso-card::before { background: var(--gold); }
+  .registro-card.tipo-obs-card::before { background: var(--info); }
+  .registro-card.tipo-comp-card::before { background: #7c3aed; }
+
+  .paciente-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  .paciente-item-info {
+    flex: 1;
+  }
+
+  .paciente-item-nombre {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .paciente-item-especie {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink3);
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+  .status-dot.online { background: #4a8c5e; }
+  .status-dot.offline { background: #ccc; }
+  .status-dot.syncing { background: #f0a030; animation: pulse 1s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="header-label">Instituto de Etología Aplicada · Laboratorio de Cuidado Animal</div>
+    <div class="header-title">Bitácora Científica<br>de Crianza de Erizos</div>
+    <div class="header-sub">Erinaceus europaeus / Atelerix albiventris — Registro longitudinal</div>
+    <div class="header-meta">
+      <div class="meta-item">Inicio: <span id="meta-inicio">—</span></div>
+      <div class="meta-item">Investigador: <span id="meta-investigador" contenteditable="true" style="outline:none;border-bottom:1px dashed var(--border-dark);min-width:80px">Tu nombre</span></div>
+      <div class="meta-item">Sujetos: <span id="meta-sujetos">0</span></div>
+      <div class="meta-item">Entradas: <span id="meta-entradas">0</span></div>
+      <div class="meta-item"><span class="status-dot online" id="status-dot"></span><span id="status-text">Local</span></div>
+    </div>
+    <div class="erizo-icon">🦔</div>
+  </header>
+
+  <div class="install-banner" id="install-banner">
+    <span style="font-size:28px">📱</span>
+    <div class="install-banner-text">Instala esta bitácora como aplicación para acceder sin conexión.</div>
+    <button class="btn btn-primary" id="install-btn" style="padding:8px 16px;font-size:11px">Instalar</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('paciente0')">◉ Pacientes</button>
+    <button class="tab" onclick="showTab('nuevo-registro')">+ Nuevo Registro</button>
+    <button class="tab" onclick="showTab('historial')">≡ Historial</button>
+    <button class="tab" onclick="showTab('parametros')">⚙ Parámetros</button>
+  </div>
+
+  <!-- TAB: PACIENTES -->
+  <div id="tab-paciente0" class="tab-content active">
+    <div class="paciente-selector">
+      <label style="margin-bottom:0;white-space:nowrap">Paciente activo:</label>
+      <select id="paciente-activo-select" onchange="cambiarPacienteActivo()">
+        <option value="">— Seleccionar paciente —</option>
+      </select>
+      <button class="btn btn-secondary" onclick="mostrarFormNuevoPaciente()" style="padding:8px 14px">+ Nuevo</button>
+      <button class="btn btn-secondary" onclick="mostrarListaPacientes()" style="padding:8px 14px">≡ Gestionar</button>
+    </div>
+
+    <div id="form-nuevo-paciente" class="panel hidden">
+      <div class="section-title">Registrar nuevo paciente</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre / Identificador</label>
+          <input type="text" id="nuevo-pac-nombre" placeholder="Ej: Sonic, Erizo-02...">
+        </div>
+        <div class="form-group">
+          <label>Especie / Subespecie</label>
+          <input type="text" id="nuevo-pac-especie" placeholder="Ej: Atelerix albiventris">
+        </div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>Fecha de nacimiento</label>
+          <input type="date" id="nuevo-pac-nacimiento">
+        </div>
+        <div class="form-group">
+          <label>Sexo</label>
+          <select id="nuevo-pac-sexo">
+            <option value="">— Seleccionar —</option>
+            <option>Macho</option>
+            <option>Hembra</option>
+            <option>No determinado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Peso inicial (g)</label>
+          <input type="number" id="nuevo-pac-peso-inicial" placeholder="Ej: 250">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Procedencia</label>
+          <input type="text" id="nuevo-pac-procedencia" placeholder="Ej: Criador local, rescate...">
+        </div>
+        <div class="form-group">
+          <label>Fecha de adquisición</label>
+          <input type="date" id="nuevo-pac-adquisicion">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notas iniciales</label>
+        <textarea id="nuevo-pac-notas" placeholder="Estado de salud, comportamiento inicial..."></textarea>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="crearNuevoPaciente()">Crear paciente</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('form-nuevo-paciente').classList.add('hidden')">Cancelar</button>
+      </div>
+    </div>
+
+    <div id="lista-pacientes-panel" class="hidden">
+      <div class="panel">
+        <div class="section-title">Todos los pacientes</div>
+        <div id="lista-pacientes-contenido"></div>
+      </div>
+    </div>
+
+    <div id="paciente-activo-detalle" class="hidden">
+      <div class="paciente0-header">
+        <div class="p0-foto" onclick="document.getElementById('fotoInput').click()" title="Cambiar foto">
+          <span id="p0-emoji">🦔</span>
+          <img id="p0-img" src="" style="display:none" alt="Foto del paciente">
+          <div class="p0-foto-hint">Cambiar foto</div>
+        </div>
+        <input type="file" id="fotoInput" accept="image/*" style="display:none" onchange="cargarFoto(event)">
+        <div class="p0-info">
+          <div class="p0-nombre" id="p0-nombre-display">Paciente</div>
+          <div class="p0-especie" id="p0-especie-display">Especie no registrada</div>
+          <div style="font-size:13px;color:var(--ink3)" id="p0-desc-display">Selecciona o registra un paciente.</div>
+        </div>
+        <div>
+          <span class="badge-p0" id="badge-paciente-id">SUJETO</span>
+        </div>
+      </div>
+
+      <div id="alerta-p0"></div>
+
+      <div class="p0-grid" id="p0-stats-grid">
+        <div class="p0-stat">
+          <div class="p0-stat-label">Peso actual</div>
+          <div class="p0-stat-value" id="stat-peso">—<span class="p0-stat-unit">g</span></div>
+        </div>
+        <div class="p0-stat">
+          <div class="p0-stat-label">Edad</div>
+          <div class="p0-stat-value" id="stat-edad">—</div>
+        </div>
+        <div class="p0-stat">
+          <div class="p0-stat-label">Días en seguimiento</div>
+          <div class="p0-stat-value" id="stat-dias">—</div>
+        </div>
+        <div class="p0-stat">
+          <div class="p0-stat-label">Último registro</div>
+          <div class="p0-stat-value" id="stat-ultimo" style="font-size:15px">—</div>
+        </div>
+        <div class="p0-stat">
+          <div class="p0-stat-label">Sexo</div>
+          <div class="p0-stat-value" id="stat-sexo">—</div>
+        </div>
+        <div class="p0-stat">
+          <div class="p0-stat-label">Total registros</div>
+          <div class="p0-stat-value" id="stat-registros">0</div>
+        </div>
+      </div>
+
+      <div class="chart-container" id="peso-chart-container" style="display:none">
+        <div class="section-title">Evolución de peso (g)</div>
+        <div id="pesoChart"></div>
+      </div>
+
+      <div id="panel-editar" class="hidden">
+        <div class="panel">
+          <div class="section-title">Editar perfil del paciente</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre / Identificador</label>
+              <input type="text" id="p0-nombre" placeholder="Ej: Sonic, Erizo-01...">
+            </div>
+            <div class="form-group">
+              <label>Especie / Subespecie</label>
+              <input type="text" id="p0-especie" placeholder="Ej: Atelerix albiventris">
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label>Fecha de nacimiento</label>
+              <input type="date" id="p0-nacimiento">
+            </div>
+            <div class="form-group">
+              <label>Sexo</label>
+              <select id="p0-sexo">
+                <option value="">— Seleccionar —</option>
+                <option>Macho</option>
+                <option>Hembra</option>
+                <option>No determinado</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Peso inicial (g)</label>
+              <input type="number" id="p0-peso-inicial" placeholder="Ej: 250">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Procedencia</label>
+              <input type="text" id="p0-procedencia" placeholder="Ej: Criador local, rescate...">
+            </div>
+            <div class="form-group">
+              <label>Fecha de adquisición</label>
+              <input type="date" id="p0-adquisicion">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Notas iniciales / Estado al ingreso</label>
+            <textarea id="p0-notas" placeholder="Estado de salud, comportamiento inicial..."></textarea>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="guardarPaciente0()">Guardar perfil</button>
+            <button class="btn btn-secondary" onclick="toggleEditar()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="toggleEditar()">✎ Editar perfil</button>
+        <button class="btn btn-secondary" onclick="showTab('nuevo-registro')">+ Agregar registro</button>
+      </div>
+    </div>
+
+    <div id="sin-paciente-seleccionado" class="empty-state">
+      <span class="empty-state-icon">🦔</span>
+      Selecciona un paciente existente o registra uno nuevo para comenzar.
+    </div>
+  </div>
+
+  <!-- TAB: NUEVO REGISTRO -->
+  <div id="tab-nuevo-registro" class="tab-content">
+    <div class="panel">
+      <div class="section-title">Nuevo registro científico</div>
+      <div id="alerta-registro"></div>
+      <div id="aviso-sin-paciente" class="alerta alerta-info hidden">Selecciona un paciente en la pestaña "Pacientes" antes de registrar.</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha</label>
+          <input type="date" id="reg-fecha">
+        </div>
+        <div class="form-group">
+          <label>Hora</label>
+          <input type="time" id="reg-hora">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tipo de registro</label>
+          <select id="reg-tipo" onchange="toggleCampos()">
+            <option value="">— Seleccionar —</option>
+            <option value="obs">Observación general</option>
+            <option value="alim">Alimentación</option>
+            <option value="peso">Medición de peso</option>
+            <option value="salud">Salud / Veterinario</option>
+            <option value="comp">Comportamiento</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Título del registro</label>
+          <input type="text" id="reg-titulo" placeholder="Breve descripción...">
+        </div>
+      </div>
+
+      <div id="campos-alim" class="hidden">
+        <div class="form-row-3">
+          <div class="form-group"><label>Alimento ofrecido</label><input type="text" id="reg-alimento" placeholder="Ej: pienso, grillo..."></div>
+          <div class="form-group"><label>Cantidad (g)</label><input type="number" id="reg-cant-alim" placeholder="0"></div>
+          <div class="form-group"><label>Consumido</label><select id="reg-consumido"><option>Completo</option><option>Parcial</option><option>Rechazado</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Agua (ml ofrecidos)</label><input type="number" id="reg-agua" placeholder="0"></div>
+          <div class="form-group"><label>Suplementos</label><input type="text" id="reg-suplementos" placeholder="Ej: calcio, vitamina D3..."></div>
+        </div>
+      </div>
+
+      <div id="campos-peso" class="hidden">
+        <div class="form-row">
+          <div class="form-group"><label>Peso registrado (g)</label><input type="number" id="reg-peso" placeholder="0.0" step="0.1"></div>
+          <div class="form-group"><label>Método de medición</label><select id="reg-metodo-peso"><option>Báscula digital (0.1g)</option><option>Báscula de cocina</option><option>Báscula veterinaria</option></select></div>
+        </div>
+      </div>
+
+      <div id="campos-salud" class="hidden">
+        <div class="form-row">
+          <div class="form-group"><label>Síntoma / Intervención</label><input type="text" id="reg-sintoma" placeholder="Ej: revisión rutinaria, diarrea..."></div>
+          <div class="form-group"><label>Veterinario</label><input type="text" id="reg-vet" placeholder="Nombre del especialista"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Tratamiento aplicado</label><input type="text" id="reg-tratamiento" placeholder="Medicamento, dosis..."></div>
+          <div class="form-group"><label>Severidad</label><select id="reg-severidad"><option>Leve</option><option>Moderada</option><option>Grave</option><option>Rutinario</option></select></div>
+        </div>
+      </div>
+
+      <div id="campos-comp" class="hidden">
+        <div class="form-row">
+          <div class="form-group"><label>Conducta observada</label><input type="text" id="reg-conducta" placeholder="Ej: autoungimiento, vocalización..."></div>
+          <div class="form-group"><label>Contexto / Estímulo</label><input type="text" id="reg-contexto" placeholder="Ej: introducción de objeto nuevo..."></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Duración (min)</label><input type="number" id="reg-duracion" placeholder="0"></div>
+          <div class="form-group"><label>Respuesta / Resultado</label><input type="text" id="reg-respuesta" placeholder="Descripción del resultado..."></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Observaciones detalladas</label>
+        <textarea id="reg-obs" placeholder="Describe con rigor científico lo observado..." style="min-height:120px"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group"><label>Temperatura ambiental (°C)</label><input type="number" id="reg-temp" placeholder="Ej: 24" step="0.5"></div>
+        <div class="form-group"><label>Humedad relativa (%)</label><input type="number" id="reg-humedad" placeholder="Ej: 55"></div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="guardarRegistro()">💾 Guardar y enviar</button>
+        <button class="btn btn-secondary" onclick="limpiarFormulario()">Limpiar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: HISTORIAL -->
+  <div id="tab-historial" class="tab-content">
+    <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;align-items:center">
+      <select id="filtro-tipo" onchange="renderRegistros()" style="width:auto;padding:8px 12px">
+        <option value="">Todos los tipos</option>
+        <option value="obs">Observación</option>
+        <option value="alim">Alimentación</option>
+        <option value="peso">Peso</option>
+        <option value="salud">Salud</option>
+        <option value="comp">Comportamiento</option>
+      </select>
+      <select id="filtro-paciente" onchange="renderRegistros()" style="width:auto;padding:8px 12px">
+        <option value="">Todos los pacientes</option>
+      </select>
+      <span id="conteo-registros" style="font-family:var(--mono);font-size:12px;color:var(--ink3)"></span>
+      <button class="btn btn-secondary" onclick="exportarJSON()" style="margin-left:auto">↓ Exportar JSON</button>
+      <button class="btn btn-secondary" onclick="window.print()">⎙ Imprimir</button>
+    </div>
+    <div class="registros-list">
+      <div class="timeline-line" id="timeline-line" style="display:none"></div>
+      <div id="lista-registros"></div>
+    </div>
+  </div>
+
+  <!-- TAB: PARÁMETROS -->
+  <div id="tab-parametros" class="tab-content">
+    <div class="panel">
+      <div class="section-title">Parámetros de referencia — Atelerix albiventris</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--ink3);margin-bottom:8px;letter-spacing:0.1em;text-transform:uppercase">Rangos fisiológicos normales</div>
+          <table style="width:100%;font-size:13px;border-collapse:collapse">
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--ink3)">Peso adulto</td><td style="padding:7px 0;text-align:right;font-family:var(--mono)">250–600 g</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--ink3)">Temperatura corporal</td><td style="padding:7px 0;text-align:right;font-family:var(--mono)">35–37 °C</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--ink3)">Frecuencia cardíaca</td><td style="padding:7px 0;text-align:right;font-family:var(--mono)">180–280 lpm</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--ink3)">Frecuencia respiratoria</td><td style="padding:7px 0;text-align:right;font-family:var(--mono)">25–50 rpm</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--ink3)">Longevidad en cautiverio</td><td style="padding:7px 0;text-align:right;font-family:var(--mono)">3–7 años</td></tr>
+            <tr><td style="padding:7px 0;color:var(--ink3)">Número de púas</td><td style="padding:7px 0;text-align:right;font-family:var(--mono)">5,000–7,000</td></tr>
+          </table>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--ink3);margin-bottom:8px;letter-spacing:0.1em;text-transform:uppercase">Condiciones del hábitat</div>
+          <table style="width:100%;font-size:13px;border-collapse:collapse">
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--ink3)">Temperatura ambiental</td><td style="padding:7px 0;text-align:right;font-family:var(--mono)">22–27 °C</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--ink3)">Humedad relativa</td><td style="padding:7px 0;text-align:right;font-family:var(--mono)">40–70 %</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--ink3)">Fotoperiodo</td><td style="padding:7px 0;text-align:right;font-family:var(--mono)">12h / 12h</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;color:var(--ink3)">Espacio mínimo</td><td style="padding:7px 0;text-align:right;font-family:var(--mono)">0.5 m²</td></tr>
+            <tr><td style="padding:7px 0;color:var(--ink3)">Rueda ejercicio</td><td style="padding:7px 0;text-align:right;font-family:var(--mono)">≥ 28 cm</td></tr>
+          </table>
+        </div>
+      </div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--ink3);margin-bottom:8px;letter-spacing:0.1em;text-transform:uppercase">Alimentación recomendada (% de dieta)</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+        <span style="background:var(--accent-light);color:var(--accent);font-family:var(--mono);font-size:12px;padding:5px 12px;border-radius:3px">Pienso premium: 70%</span>
+        <span style="background:var(--gold-light);color:var(--gold);font-family:var(--mono);font-size:12px;padding:5px 12px;border-radius:3px">Proteína viva: 15%</span>
+        <span style="background:var(--info-light);color:var(--info);font-family:var(--mono);font-size:12px;padding:5px 12px;border-radius:3px">Frutas/verduras: 10%</span>
+        <span style="background:#f5f0ff;color:#5b21b6;font-family:var(--mono);font-size:12px;padding:5px 12px;border-radius:3px">Snacks: 5%</span>
+      </div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--ink3);margin-bottom:8px;letter-spacing:0.1em;text-transform:uppercase">Alimentos prohibidos</div>
+      <div style="background:var(--danger-light);border-left:3px solid var(--danger);padding:12px 16px;border-radius:0 4px 4px 0;font-size:13px;color:var(--danger)">
+        Uvas y pasas · Aguacate · Cítricos · Leche y lácteos · Semillas y nueces · Hongos · Cebolla y ajo · Chocolate · Cafeína · Alimentos procesados
+      </div>
+    </div>
+    <div class="panel">
+      <div class="section-title">Datos del estudio</div>
+      <div class="form-row">
+        <div class="form-group"><label>Institución / Proyecto</label><input type="text" id="param-institucion" placeholder="Nombre del proyecto"></div>
+        <div class="form-group"><label>Investigador principal</label><input type="text" id="param-investigador" placeholder="Tu nombre"></div>
+      </div>
+      <div class="form-group"><label>Objetivos del estudio</label><textarea id="param-objetivos" placeholder="Describe los objetivos científicos..."></textarea></div>
+      <div class="form-group"><label>Metodología aplicada</label><textarea id="param-metodologia" placeholder="Describe el protocolo y metodología..."></textarea></div>
+      <div class="btn-group"><button class="btn btn-primary" onclick="guardarParametros()">Guardar parámetros</button></div>
+    </div>
+    <div class="panel" style="border-color:var(--danger);background:var(--danger-light)">
+      <div class="section-title" style="border-color:rgba(122,32,32,0.2);color:var(--danger)">Zona de datos</div>
+      <p style="font-size:13px;color:var(--danger);margin-bottom:14px">Acciones irreversibles. Úsalas con precaución.</p>
+      <div class="btn-group">
+        <button class="btn btn-danger" onclick="sincronizarNube()">☁️ Sincronizar ahora</button>
+        <button class="btn btn-danger" onclick="borrarTodo()">🗑 Borrar todos los datos</button>
+        <button class="btn btn-secondary" onclick="exportarJSON()">↓ Exportar copia</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Bitácora Científica de Crianza de Erizos · v3.0 PWA</span>
+    <span id="footer-date"></span>
+  </footer>
+
+</div>
+
+<script>
+// ==================== CONFIGURACIÓN ====================
+const FORMSPREE_URL = 'https://formspree.io/f/mwvaajew';
+const STORAGE = 'bitacora-erizos-v3';
+const SYNC_QUEUE = 'bitacora-sync-queue';
+
+function cargarDatos() {
+  try { return JSON.parse(localStorage.getItem(STORAGE)) || {}; } catch { return {}; }
+}
+
+function guardarDatos(data) {
+  localStorage.setItem(STORAGE, JSON.stringify(data));
+}
+
+let datos = cargarDatos();
+if (!datos.registros) datos.registros = [];
+if (!datos.pacientes) datos.pacientes = {};
+if (!datos.pacienteActivo) datos.pacienteActivo = null;
+if (!datos.params) datos.params = {};
+if (!datos.siguienteId) datos.siguienteId = 0;
+
+let syncQueue = JSON.parse(localStorage.getItem(SYNC_QUEUE) || '[]');
+let isOnline = navigator.onLine;
+let deferredPrompt = null;
+
+// ==================== PWA - INSTALACIÓN ====================
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-banner').classList.add('show');
+});
+
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') {
+    document.getElementById('install-banner').classList.remove('show');
+  }
+  deferredPrompt = null;
+});
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('install-banner').classList.remove('show');
+  deferredPrompt = null;
+});
+
+// ==================== SERVICE WORKER ====================
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'bitacora-erizos-v1';
+    const ASSETS = [
+      '/',
+      self.location.href
+    ];
+
+    self.addEventListener('install', e => {
+      e.waitUntil(
+        caches.open(CACHE).then(cache => cache.addAll(ASSETS))
+      );
+      self.skipWaiting();
+    });
+
+    self.addEventListener('activate', e => {
+      e.waitUntil(self.clients.claim());
+    });
+
+    self.addEventListener('fetch', e => {
+      if (e.request.method !== 'GET') return;
+      e.respondWith(
+        caches.match(e.request).then(cached => {
+          return cached || fetch(e.request).then(response => {
+            if (response.ok) {
+              const clone = response.clone();
+              caches.open(CACHE).then(cache => cache.put(e.request, clone));
+            }
+            return response;
+          }).catch(() => cached || new Response('Offline', { status: 503 }));
+        })
+      );
+    });
+  `;
+
+  const swBlob = new Blob([swCode], { type: 'application/javascript' });
+  const swURL = URL.createObjectURL(swBlob);
+  
+  navigator.serviceWorker.register(swURL)
+    .then(reg => console.log('SW registrado:', reg.scope))
+    .catch(err => console.log('SW error:', err));
+}
+
+// ==================== CONECTIVIDAD ====================
+function updateOnlineStatus() {
+  isOnline = navigator.onLine;
+  const dot = document.getElementById('status-dot');
+  const text = document.getElementById('status-text');
+  
+  if (isOnline) {
+    dot.className = 'status-dot online';
+    text.textContent = 'En línea';
+    if (syncQueue.length > 0) procesarColaSync();
+  } else {
+    dot.className = 'status-dot offline';
+    text.textContent = 'Sin conexión';
+  }
+}
+
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+
+// ==================== SINCRONIZACIÓN CON FORMSPREE ====================
+async function enviarAFormspree(registro) {
+  if (!isOnline) {
+    syncQueue.push(registro);
+    localStorage.setItem(SYNC_QUEUE, JSON.stringify(syncQueue));
+    return { success: false, queued: true };
+  }
+
+  try {
+    const formData = new FormData();
+    formData.append('tipo', 'registro_erizo');
+    formData.append('fecha_registro', registro.fecha || '');
+    formData.append('hora_registro', registro.hora || '');
+    formData.append('tipo_registro', registro.tipo || '');
+    formData.append('titulo', registro.titulo || '');
+    formData.append('paciente_id', registro.paciente || '');
+    formData.append('paciente_nombre', getNombrePaciente(registro.paciente));
+    formData.append('observaciones', registro.obs || '');
+    formData.append('temperatura', registro.temp || '');
+    formData.append('humedad', registro.humedad || '');
+    
+    if (registro.tipo === 'alim') {
+      formData.append('alimento', registro.alimento || '');
+      formData.append('cantidad_alimento', registro.cantAlim || '');
+      formData.append('consumido', registro.consumido || '');
+      formData.append('agua', registro.agua || '');
+      formData.append('suplementos', registro.suplementos || '');
+    }
+    if (registro.tipo === 'peso') {
+      formData.append('peso', registro.peso || '');
+      formData.append('metodo_peso', registro.metodoPeso || '');
+    }
+    if (registro.tipo === 'salud') {
+      formData.append('sintoma', registro.sintoma || '');
+      formData.append('veterinario', registro.vet || '');
+      formData.append('tratamiento', registro.tratamiento || '');
+      formData.append('severidad', registro.severidad || '');
+    }
+    if (registro.tipo === 'comp') {
+      formData.append('conducta', registro.conducta || '');
+      formData.append('contexto', registro.contexto || '');
+      formData.append('duracion', registro.duracion || '');
+      formData.append('respuesta', registro.respuesta || '');
+    }
+    
+    formData.append('investigador', datos.params?.investigador || 'No especificado');
+    formData.append('institucion', datos.params?.institucion || 'No especificada');
+    formData.append('timestamp', new Date().toISOString());
+
+    const response = await fetch(FORMSPREE_URL, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      return { success: true, queued: false };
+    } else {
+      throw new Error('Error del servidor');
+    }
+  } catch (error) {
+    console.log('Error enviando a Formspree, guardando en cola:', error);
+    syncQueue.push(registro);
+    localStorage.setItem(SYNC_QUEUE, JSON.stringify(syncQueue));
+    return { success: false, queued: true };
+  }
+}
+
+async function procesarColaSync() {
+  if (!isOnline || syncQueue.length === 0) return;
+  
+  document.getElementById('status-dot').className = 'status-dot syncing';
+  document.getElementById('status-text').textContent = 'Sincronizando...';
+  
+  const pendientes = [...syncQueue];
+  syncQueue = [];
+  localStorage.setItem(SYNC_QUEUE, JSON.stringify(syncQueue));
+  
+  let exitos = 0;
+  for (const reg of pendientes) {
+    const resultado = await enviarAFormspree(reg);
+    if (resultado.success) exitos++;
+    else syncQueue.push(reg);
+  }
+  
+  localStorage.setItem(SYNC_QUEUE, JSON.stringify(syncQueue));
+  updateOnlineStatus();
+  
+  if (exitos > 0) {
+    console.log(`Sincronizados ${exitos} registros pendientes`);
+  }
+}
+
+async function sincronizarNube() {
+  if (!isOnline) {
+    alert('No hay conexión a internet. Los datos se sincronizarán automáticamente cuando vuelvas a estar en línea.');
+    return;
+  }
+  
+  await procesarColaSync();
+  alert('Sincronización completada. Los registros se han enviado a Formspree.');
+}
+
+function getNombrePaciente(id) {
+  if (!id || !datos.pacientes[id]) return 'Sin paciente';
+  return datos.pacientes[id].nombre || id;
+}
+
+// ==================== GENERAR ID ====================
+function generarIdPaciente() {
+  const id = 'P-' + datos.siguienteId;
+  datos.siguienteId++;
+  guardarDatos(datos);
+  return id;
+}
+
+// ==================== TABS ====================
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  const tabs = ['paciente0','nuevo-registro','historial','parametros'];
+  const idx = tabs.indexOf(id);
+  if (idx >= 0) document.querySelectorAll('.tab')[idx].classList.add('active');
+  if (id === 'historial') renderRegistros();
+  if (id === 'paciente0') actualizarPaciente0View();
+  if (id === 'nuevo-registro') verificarPacienteActivo();
+}
+
+function verificarPacienteActivo() {
+  const aviso = document.getElementById('aviso-sin-paciente');
+  if (!datos.pacienteActivo || !datos.pacientes[datos.pacienteActivo]) {
+    aviso.classList.remove('hidden');
+  } else {
+    aviso.classList.add('hidden');
+  }
+}
+
+// ==================== GESTIÓN DE PACIENTES ====================
+function actualizarSelectorPacientes() {
+  const select = document.getElementById('paciente-activo-select');
+  const filtro = document.getElementById('filtro-paciente');
+  
+  select.innerHTML = '<option value="">— Seleccionar paciente —</option>';
+  filtro.innerHTML = '<option value="">Todos los pacientes</option>';
+  
+  const ids = Object.keys(datos.pacientes).sort((a,b) => {
+    const na = datos.pacientes[a].nombre || a;
+    const nb = datos.pacientes[b].nombre || b;
+    return na.localeCompare(nb);
+  });
+  
+  ids.forEach(id => {
+    const pac = datos.pacientes[id];
+    const nombre = pac.nombre || 'Sin nombre';
+    const opt1 = document.createElement('option');
+    opt1.value = id;
+    opt1.textContent = `${id} — ${nombre}`;
+    if (id === datos.pacienteActivo) opt1.selected = true;
+    select.appendChild(opt1);
+    
+    const opt2 = document.createElement('option');
+    opt2.value = id;
+    opt2.textContent = `${id} — ${nombre}`;
+    filtro.appendChild(opt2);
+  });
+  
+  document.getElementById('meta-sujetos').textContent = ids.length;
+}
+
+function cambiarPacienteActivo() {
+  const id = document.getElementById('paciente-activo-select').value;
+  datos.pacienteActivo = id || null;
+  guardarDatos(datos);
+  actualizarPaciente0View();
+}
+
+function mostrarFormNuevoPaciente() {
+  document.getElementById('form-nuevo-paciente').classList.remove('hidden');
+  document.getElementById('lista-pacientes-panel').classList.add('hidden');
+  ['nuevo-pac-nombre','nuevo-pac-especie','nuevo-pac-nacimiento','nuevo-pac-peso-inicial',
+   'nuevo-pac-procedencia','nuevo-pac-adquisicion','nuevo-pac-notas'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('nuevo-pac-sexo').value = '';
+}
+
+function crearNuevoPaciente() {
+  const nombre = document.getElementById('nuevo-pac-nombre').value.trim();
+  if (!nombre) { alert('El nombre es obligatorio.'); return; }
+  
+  const id = generarIdPaciente();
+  datos.pacientes[id] = {
+    nombre: nombre,
+    especie: document.getElementById('nuevo-pac-especie').value,
+    nacimiento: document.getElementById('nuevo-pac-nacimiento').value,
+    sexo: document.getElementById('nuevo-pac-sexo').value,
+    pesoInicial: document.getElementById('nuevo-pac-peso-inicial').value,
+    procedencia: document.getElementById('nuevo-pac-procedencia').value,
+    adquisicion: document.getElementById('nuevo-pac-adquisicion').value,
+    notas: document.getElementById('nuevo-pac-notas').value,
+    foto: ''
+  };
+  
+  datos.pacienteActivo = id;
+  guardarDatos(datos);
+  
+  document.getElementById('form-nuevo-paciente').classList.add('hidden');
+  actualizarSelectorPacientes();
+  actualizarPaciente0View();
+  mostrarAlerta('alerta-p0', `Paciente ${id} creado correctamente.`, 'success');
+}
+
+function mostrarListaPacientes() {
+  document.getElementById('form-nuevo-paciente').classList.add('hidden');
+  document.getElementById('lista-pacientes-panel').classList.remove('hidden');
+  renderListaPacientes();
+}
+
+function renderListaPacientes() {
+  const container = document.getElementById('lista-pacientes-contenido');
+  const ids = Object.keys(datos.pacientes).sort((a,b) => {
+    const na = datos.pacientes[a].nombre || a;
+    const nb = datos.pacientes[b].nombre || b;
+    return na.localeCompare(nb);
+  });
+  
+  if (!ids.length) {
+    container.innerHTML = '<div class="empty-state"><span class="empty-state-icon">🦔</span>No hay pacientes registrados.</div>';
+    return;
+  }
+  
+  container.innerHTML = ids.map(id => {
+    const pac = datos.pacientes[id];
+    const regs = datos.registros.filter(r => r.paciente === id);
+    const esActivo = id === datos.pacienteActivo;
+    return `
+      <div class="paciente-item" style="${esActivo ? 'border-color: var(--accent2); background: var(--accent-light);' : ''}">
+        <div class="paciente-item-info">
+          <div class="paciente-item-nombre">${pac.nombre || 'Sin nombre'} <span style="font-family:var(--mono);font-size:10px;color:var(--ink3)">${id}</span></div>
+          <div class="paciente-item-especie">${pac.especie || 'Sin especie'} · ${regs.length} registros</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          ${esActivo ? '<span style="font-family:var(--mono);font-size:10px;color:var(--accent);padding:4px 8px;background:var(--accent-light);border-radius:3px">Activo</span>' : ''}
+          <button class="btn btn-secondary" onclick="seleccionarPacienteDesdeLista('${id}')" style="padding:6px 12px;font-size:11px">${esActivo ? 'Ver' : 'Seleccionar'}</button>
+          <button class="btn btn-danger" onclick="eliminarPaciente('${id}')" style="padding:6px 12px;font-size:11px">✕</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function seleccionarPacienteDesdeLista(id) {
+  datos.pacienteActivo = id;
+  guardarDatos(datos);
+  document.getElementById('lista-pacientes-panel').classList.add('hidden');
+  actualizarSelectorPacientes();
+  actualizarPaciente0View();
+}
+
+function eliminarPaciente(id) {
+  const pac = datos.pacientes[id];
+  const nombre = pac.nombre || id;
+  if (!confirm(`¿Eliminar al paciente "${nombre}" (${id}) y todos sus registros?`)) return;
+  
+  datos.registros = datos.registros.filter(r => r.paciente !== id);
+  delete datos.pacientes[id];
+  
+  if (datos.pacienteActivo === id) {
+    datos.pacienteActivo = Object.keys(datos.pacientes)[0] || null;
+  }
+  
+  guardarDatos(datos);
+  actualizarSelectorPacientes();
+  renderListaPacientes();
+  actualizarPaciente0View();
+}
+
+// ==================== PACIENTE ACTIVO ====================
+function toggleEditar() {
+  const panel = document.getElementById('panel-editar');
+  panel.classList.toggle('hidden');
+  
+  if (!panel.classList.contains('hidden') && datos.pacienteActivo) {
+    const pac = datos.pacientes[datos.pacienteActivo];
+    if (pac) {
+      document.getElementById('p0-nombre').value = pac.nombre || '';
+      document.getElementById('p0-especie').value = pac.especie || '';
+      document.getElementById('p0-nacimiento').value = pac.nacimiento || '';
+      document.getElementById('p0-sexo').value = pac.sexo || '';
+      document.getElementById('p0-peso-inicial').value = pac.pesoInicial || '';
+      document.getElementById('p0-procedencia').value = pac.procedencia || '';
+      document.getElementById('p0-adquisicion').value = pac.adquisicion || '';
+      document.getElementById('p0-notas').value = pac.notas || '';
+    }
+  }
+}
+
+function guardarPaciente0() {
+  if (!datos.pacienteActivo) return;
+  
+  datos.pacientes[datos.pacienteActivo] = {
+    ...datos.pacientes[datos.pacienteActivo],
+    nombre: document.getElementById('p0-nombre').value,
+    especie: document.getElementById('p0-especie').value,
+    nacimiento: document.getElementById('p0-nacimiento').value,
+    sexo: document.getElementById('p0-sexo').value,
+    pesoInicial: document.getElementById('p0-peso-inicial').value,
+    procedencia: document.getElementById('p0-procedencia').value,
+    adquisicion: document.getElementById('p0-adquisicion').value,
+    notas: document.getElementById('p0-notas').value
+  };
+  guardarDatos(datos);
+  document.getElementById('panel-editar').classList.add('hidden');
+  mostrarAlerta('alerta-p0', 'Perfil guardado correctamente.', 'success');
+  actualizarSelectorPacientes();
+  actualizarPaciente0View();
+}
+
+function getPacienteActivo() {
+  if (!datos.pacienteActivo) return null;
+  return datos.pacientes[datos.pacienteActivo] || null;
+}
+
+function getRegistrosPacienteActivo() {
+  if (!datos.pacienteActivo) return [];
+  return datos.registros.filter(r => r.paciente === datos.pacienteActivo);
+}
+
+function actualizarPaciente0View() {
+  const pac = getPacienteActivo();
+  const detalle = document.getElementById('paciente-activo-detalle');
+  const sinPaciente = document.getElementById('sin-paciente-seleccionado');
+  
+  if (!pac) {
+    detalle.classList.add('hidden');
+    sinPaciente.classList.remove('hidden');
+    document.getElementById('meta-inicio').textContent = '—';
+    document.getElementById('meta-entradas').textContent = '0';
+    document.getElementById('meta-sujetos').textContent = Object.keys(datos.pacientes).length;
+    return;
+  }
+  
+  detalle.classList.remove('hidden');
+  sinPaciente.classList.add('hidden');
+  
+  document.getElementById('p0-nombre-display').textContent = pac.nombre || 'Sin nombre';
+  document.getElementById('p0-especie-display').textContent = pac.especie || 'Especie no registrada';
+  document.getElementById('p0-desc-display').textContent = pac.notas || 'Sin notas iniciales.';
+  document.getElementById('badge-paciente-id').textContent = `SUJETO ${datos.pacienteActivo}`;
+  
+  document.getElementById('stat-sexo').textContent = pac.sexo || '—';
+  
+  if (pac.nacimiento) {
+    const hoy = new Date();
+    const nac = new Date(pac.nacimiento);
+    const meses = Math.floor((hoy - nac) / (1000 * 60 * 60 * 24 * 30.44));
+    const años = Math.floor(meses / 12);
+    const mesesRest = meses % 12;
+    document.getElementById('stat-edad').textContent = años > 0 ? `${años}a ${mesesRest}m` : `${meses}m`;
+  } else {
+    document.getElementById('stat-edad').textContent = '—';
+  }
+  
+  if (pac.adquisicion) {
+    const hoy = new Date();
+    const adq = new Date(pac.adquisicion);
+    const dias = Math.floor((hoy - adq) / (1000 * 60 * 60 * 24));
+    document.getElementById('stat-dias').textContent = dias;
+    document.getElementById('meta-inicio').textContent = pac.adquisicion;
+  } else {
+    document.getElementById('stat-dias').textContent = '—';
+    document.getElementById('meta-inicio').textContent = '—';
+  }
+  
+  const regs = getRegistrosPacienteActivo();
+  document.getElementById('stat-registros').textContent = regs.length;
+  document.getElementById('meta-entradas').textContent = datos.registros.length;
+  
+  const pesos = regs.filter(r => r.tipo === 'peso' && r.peso).sort((a,b) => b.fecha.localeCompare(a.fecha));
+  if (pesos.length) {
+    document.getElementById('stat-peso').innerHTML = `${pesos[0].peso}<span class="p0-stat-unit">g</span>`;
+  } else if (pac.pesoInicial) {
+    document.getElementById('stat-peso').innerHTML = `${pac.pesoInicial}<span class="p0-stat-unit">g (inicial)</span>`;
+  } else {
+    document.getElementById('stat-peso').innerHTML = '—<span class="p0-stat-unit">g</span>';
+  }
+  
+  if (regs.length) {
+    const ultimo = regs[regs.length - 1];
+    document.getElementById('stat-ultimo').textContent = ultimo.fecha;
+  } else {
+    document.getElementById('stat-ultimo').textContent = '—';
+  }
+  
+  if (pac.foto) {
+    document.getElementById('p0-img').src = pac.foto;
+    document.getElementById('p0-img').style.display = 'block';
+    document.getElementById('p0-emoji').style.display = 'none';
+  } else {
+    document.getElementById('p0-img').style.display = 'none';
+    document.getElementById('p0-emoji').style.display = 'block';
+  }
+  
+  document.getElementById('meta-sujetos').textContent = Object.keys(datos.pacientes).length;
+  
+  renderPesoChart();
+}
+
+function renderPesoChart() {
+  const pesos = getRegistrosPacienteActivo().filter(r => r.tipo === 'peso' && r.peso).sort((a,b) => a.fecha.localeCompare(b.fecha));
+  const container = document.getElementById('peso-chart-container');
+  if (pesos.length < 2) { container.style.display = 'none'; return; }
+  container.style.display = 'block';
+  
+  const vals = pesos.map(p => parseFloat(p.peso));
+  const min = Math.min(...vals) - 10;
+  const max = Math.max(...vals) + 10;
+  const W = 800, H = 140, pad = 40;
+  
+  const x = i => pad + (i / (pesos.length - 1)) * (W - pad * 2);
+  const y = v => H - pad/2 - ((v - min) / (max - min)) * (H - pad);
+  
+  let path = pesos.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${y(parseFloat(p.peso))}`).join(' ');
+  let area = `${path} L${x(pesos.length-1)},${H} L${x(0)},${H} Z`;
+  let dots = pesos.map((p, i) => `<circle cx="${x(i)}" cy="${y(parseFloat(p.peso))}" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/><title>${p.fecha}: ${p.peso}g</title>`).join('');
+  
+  document.getElementById('pesoChart').innerHTML = `
+    <svg class="chart-svg" viewBox="0 0 ${W} ${H+20}" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity="0.18"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+      <path d="${area}" fill="url(#g)"/>
+      <path d="${path}" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-linejoin="round"/>
+      ${dots}
+    </svg>`;
+}
+
+function cargarFoto(event) {
+  const file = event.target.files[0];
+  if (!file || !datos.pacienteActivo) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    if (datos.pacientes[datos.pacienteActivo]) {
+      datos.pacientes[datos.pacienteActivo].foto = e.target.result;
+      guardarDatos(datos);
+      actualizarPaciente0View();
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+// ==================== NUEVO REGISTRO ====================
+function toggleCampos() {
+  ['alim','peso','salud','comp'].forEach(t => {
+    document.getElementById('campos-' + t).classList.add('hidden');
+  });
+  const tipo = document.getElementById('reg-tipo').value;
+  if (tipo && tipo !== 'obs') {
+    document.getElementById('campos-' + tipo)?.classList.remove('hidden');
+  }
+}
+
+async function guardarRegistro() {
+  if (!datos.pacienteActivo || !datos.pacientes[datos.pacienteActivo]) {
+    mostrarAlerta('alerta-registro', 'Selecciona un paciente antes de registrar.', 'danger');
+    return;
+  }
+  
+  const tipo = document.getElementById('reg-tipo').value;
+  const titulo = document.getElementById('reg-titulo').value;
+  const fecha = document.getElementById('reg-fecha').value;
+  
+  if (!tipo || !titulo || !fecha) {
+    mostrarAlerta('alerta-registro', 'Completa Fecha, Tipo y Título.', 'danger');
+    return;
+  }
+  
+  const reg = {
+    id: Date.now(),
+    paciente: datos.pacienteActivo,
+    fecha,
+    hora: document.getElementById('reg-hora').value,
+    tipo,
+    titulo,
+    obs: document.getElementById('reg-obs').value,
+    temp: document.getElementById('reg-temp').value,
+    humedad: document.getElementById('reg-humedad').value,
+  };
+  
+  if (tipo === 'alim') {
+    reg.alimento = document.getElementById('reg-alimento').value;
+    reg.cantAlim = document.getElementById('reg-cant-alim').value;
+    reg.consumido = document.getElementById('reg-consumido').value;
+    reg.agua = document.getElementById('reg-agua').value;
+    reg.suplementos = document.getElementById('reg-suplementos').value;
+  }
+  if (tipo === 'peso') {
+    reg.peso = document.getElementById('reg-peso').value;
+    reg.metodoPeso = document.getElementById('reg-metodo-peso').value;
+  }
+  if (tipo === 'salud') {
+    reg.sintoma = document.getElementById('reg-sintoma').value;
+    reg.vet = document.getElementById('reg-vet').value;
+    reg.tratamiento = document.getElementById('reg-tratamiento').value;
+    reg.severidad = document.getElementById('reg-severidad').value;
+  }
+  if (tipo === 'comp') {
+    reg.conducta = document.getElementById('reg-conducta').value;
+    reg.contexto = document.getElementById('reg-contexto').value;
+    reg.duracion = document.getElementById('reg-duracion').value;
+    reg.respuesta = document.getElementById('reg-respuesta').value;
+  }
+  
+  // Guardar localmente
+  datos.registros.push(reg);
+  guardarDatos(datos);
+  
+  // Enviar a Formspree
+  mostrarAlerta('alerta-registro', '⏳ Guardando y enviando...', 'sending');
+  const resultado = await enviarAFormspree(reg);
+  
+  limpiarFormulario();
+  
+  if (resultado.success) {
+    mostrarAlerta('alerta-registro', '✓ Registro guardado y enviado a la nube.', 'success');
+  } else if (resultado.queued) {
+    mostrarAlerta('alerta-registro', '✓ Registro guardado localmente. Se enviará cuando haya conexión.', 'info');
+  }
+  
+  actualizarPaciente0View();
+}
+
+function limpiarFormulario() {
+  ['reg-fecha','reg-hora','reg-titulo','reg-obs','reg-temp','reg-humedad',
+   'reg-alimento','reg-cant-alim','reg-agua','reg-suplementos',
+   'reg-peso','reg-sintoma','reg-vet','reg-tratamiento',
+   'reg-conducta','reg-contexto','reg-duracion','reg-respuesta'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('reg-tipo').value = '';
+  ['alim','peso','salud','comp'].forEach(t => document.getElementById('campos-' + t).classList.add('hidden'));
+}
+
+// ==================== HISTORIAL ====================
+const tipoLabel = { obs: 'Observación', alim: 'Alimentación', peso: 'Peso', salud: 'Salud', comp: 'Comportamiento' };
+const tipoClase = { obs: 'tipo-obs', alim: 'tipo-alim', peso: 'tipo-peso', salud: 'tipo-salud', comp: 'tipo-comp' };
+
+function renderRegistros() {
+  const filtroTipo = document.getElementById('filtro-tipo').value;
+  const filtroPaciente = document.getElementById('filtro-paciente').value;
+  
+  let regs = [...datos.registros].sort((a, b) => b.fecha.localeCompare(a.fecha));
+  
+  if (filtroTipo) regs = regs.filter(r => r.tipo === filtroTipo);
+  if (filtroPaciente) regs = regs.filter(r => r.paciente === filtroPaciente);
+  
+  document.getElementById('conteo-registros').textContent = `${regs.length} registro(s)`;
+  const lista = document.getElementById('lista-registros');
+  const line = document.getElementById('timeline-line');
+  
+  if (!regs.length) {
+    line.style.display = 'none';
+    lista.innerHTML = `<div class="empty-state"><span class="empty-state-icon">🦔</span>No hay registros aún.</div>`;
+    return;
+  }
+  
+  line.style.display = 'block';
+  lista.innerHTML = regs.map(r => {
+    const pac = datos.pacientes[r.paciente];
+    const pacNombre = pac ? (pac.nombre || r.paciente) : (r.paciente || 'Sin paciente');
+    
+    let extras = '';
+    if (r.tipo === 'alim' && r.alimento) extras += `<div class="dato-mini">Alimento: <b>${r.alimento}</b>${r.cantAlim ? ' · ' + r.cantAlim + 'g' : ''} · <b>${r.consumido}</b></div>`;
+    if (r.tipo === 'peso' && r.peso) extras += `<div class="dato-mini">Peso: <b>${r.peso} g</b></div>`;
+    if (r.tipo === 'salud') extras += `<div class="dato-mini">${r.sintoma ? 'Síntoma: <b>' + r.sintoma + '</b>' : ''}${r.tratamiento ? ' · Trat: <b>' + r.tratamiento + '</b>' : ''}</div>`;
+    if (r.tipo === 'comp' && r.conducta) extras += `<div class="dato-mini">Conducta: <b>${r.conducta}</b></div>`;
+    
+    return `<div class="registro-card tipo-${r.tipo}-card">
+      <div class="registro-header">
+        <div>
+          <div class="registro-fecha">${r.fecha}${r.hora ? ' · ' + r.hora : ''} <span style="color:var(--accent2);font-weight:500">· ${pacNombre}</span></div>
+          <div class="registro-titulo">${r.titulo}</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="registro-tipo ${tipoClase[r.tipo]}">${tipoLabel[r.tipo]}</span>
+          <button class="btn btn-danger" onclick="borrarRegistro(${r.id})" style="padding:4px 8px;font-size:10px">✕</button>
+        </div>
+      </div>
+      ${r.obs ? `<div class="registro-body">${r.obs}</div>` : ''}
+      <div class="registro-datos">${extras}</div>
+    </div>`;
+  }).join('');
+}
+
+function borrarRegistro(id) {
+  if (!confirm('¿Eliminar este registro?')) return;
+  datos.registros = datos.registros.filter(r => r.id !== id);
+  guardarDatos(datos);
+  renderRegistros();
+  actualizarPaciente0View();
+}
+
+// ==================== PARÁMETROS ====================
+function guardarParametros() {
+  datos.params.institucion = document.getElementById('param-institucion').value;
+  datos.params.investigador = document.getElementById('param-investigador').value;
+  datos.params.objetivos = document.getElementById('param-objetivos').value;
+  datos.params.metodologia = document.getElementById('param-metodologia').value;
+  guardarDatos(datos);
+  alert('Parámetros guardados.');
+}
+
+function borrarTodo() {
+  if (confirm('¿Borrar TODOS los datos? Esta acción no se puede deshacer.')) {
+    localStorage.removeItem(STORAGE);
+    datos = { registros: [], pacientes: {}, pacienteActivo: null, params: {}, siguienteId: 0 };
+    actualizarSelectorPacientes();
+    actualizarPaciente0View();
+    alert('Datos borrados.');
+  }
+}
+
+function exportarJSON() {
+  const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bitacora-erizos-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+}
+
+// ==================== ALERTAS ====================
+function mostrarAlerta(id, msg, tipo) {
+  const el = document.getElementById(id);
+  el.innerHTML = `<div class="alerta alerta-${tipo}">${msg}</div>`;
+  setTimeout(() => { el.innerHTML = ''; }, 4000);
+}
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', () => {
+  const hoy = new Date().toISOString().slice(0, 10);
+  const hora = new Date().toTimeString().slice(0, 5);
+  document.getElementById('reg-fecha').value = hoy;
+  document.getElementById('reg-hora').value = hora;
+  document.getElementById('footer-date').textContent = hoy;
+  
+  if (datos.params.institucion) document.getElementById('param-institucion').value = datos.params.institucion;
+  if (datos.params.investigador) document.getElementById('param-investigador').value = datos.params.investigador;
+  if (datos.params.objetivos) document.getElementById('param-objetivos').value = datos.params.objetivos;
+  if (datos.params.metodologia) document.getElementById('param-metodologia').value = datos.params.metodologia;
+  
+  actualizarSelectorPacientes();
+  actualizarPaciente0View();
+  updateOnlineStatus();
+  
+  // Procesar cola de sincronización al iniciar
+  if (isOnline && syncQueue.length > 0) {
+    procesarColaSync();
+  }
+});
+</script>
+</body>
+</html>
